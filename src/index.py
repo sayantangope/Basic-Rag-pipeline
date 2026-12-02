@@ -3,10 +3,16 @@ import chunkDocuments
 import createEmbeddings
 import storeEmbeddings
 
-data = loadDocuments.loadDocument("data/sundar_pichai.txt")
-chunks = chunkDocuments.chunkDocuments(data)
-embeddings = [createEmbeddings.createEmbeddings(chunk) for chunk in chunks]
-storeEmbeddings.storeEmbeddings(chunks, embeddings)
+documents = loadDocuments.loadDocuments()
 
+for document in documents:
+    chunks = chunkDocuments.chunkDocuments(document["text"])
 
+    embeddings = [
+        createEmbeddings.createEmbeddings(chunk)
+        for chunk in chunks
+    ]
 
+    storeEmbeddings.storeEmbeddings(
+        chunks, embeddings, document["source"]
+    )
