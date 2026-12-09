@@ -114,18 +114,3 @@ def retrieveBM25(query, top_k=5, k1=1.5, b=0.75):
         })
 
     return results
-if __name__ == "__main__":
-    query = input("Enter your query: ")
-
-    results = retrieveBM25(query, top_k=5)
-
-    for rank, result in enumerate(results, start=1):
-        print(f"\nRank: {rank}")
-        print(f"BM25 Score: {result['score']:.4f}")
-        print(f"Source: {result['source']}")
-        print(f"Paragraph: {result['paragraph_index']}")
-        print(f"Text: {result['text']}")
-        print("-" * 60)
-
-    if not results:
-        print("No relevant chunks found.")

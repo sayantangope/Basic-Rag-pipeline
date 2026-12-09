@@ -5,9 +5,10 @@ def buildContext(chunks):
         for i, chunk in enumerate(chunks, start=1):
             context += (
                 f"--- Chunk {i} ---\n"
-                f"ID: {chunk.id}\n"
-                f"Score: {chunk.score:.4f}\n\n"
-                f"{chunk.payload['text']}\n\n"
+                f"Source: {chunk['source']}\n"
+                f"Paragraph: {chunk['paragraph_index']}\n"
+                f"RRF score: {chunk['rrf_score']:.4f}\n\n"
+                f"{chunk['text']}\n\n"
             )
 
         return context.strip()
