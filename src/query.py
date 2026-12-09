@@ -12,7 +12,13 @@ print("Embedding your question…", flush=True)
 query_embedding = createEmbeddings.createEmbeddings(query)
 
 print("Searching indexed documents…", flush=True)
-relevant_chunks = retrieveChunks.retrieveRelevantChunks(query_embedding)
+relevant_chunks = retrieveChunks.retrieveRelevantChunks(query_embedding) 
+
+""" dense retrieval using embeddings search = retrieveChunks.py
+keywords search = retrieveBM25.py 
+    RRFc
+"""
+
 
 context = buildContext.buildContext(relevant_chunks)
 
