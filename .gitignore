@@ -1,10 +1,40 @@
+# Virtual environments
 .venv/
 .venv312/
-.vscode/
+venv/
+env/
+
+# Secrets
 .env
+
+# Python
 __pycache__/
 *.py[co]
-wikipedia.py
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Local caches, logs, and Qdrant local storage
+.cache/
+fastembed_cache/
+qdrant_storage/
+*.log
+
+# Scratch scripts
+src/wikipedia.py
 amazon_search.py
 search.py
-index.py
+/index.py
+
+# Manual BM25/RRF (replaced by Qdrant hybrid search)
+src/retrieveBM25.py
+src/rrf.py
+src/tokenizer.py
