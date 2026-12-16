@@ -8,7 +8,7 @@ from qdrant_client.models import (
 import uuid
 
 from qdrant_connection import client
-from createSparseEmbeddings import createSparseDocumentEmbeddings
+from createEmbeddings import createSparseDocumentEmbeddings
 
 COLLECTION = "people"
 DENSE = "dense"
@@ -35,6 +35,15 @@ def storeEmbeddings(chunks, embeddings, source):
                     SPARSE: SparseVectorParams(modifier=Modifier.IDF)
                 },
             )
+        else:
+            info = client.get_collection(COLLECTION)
+            existing = info.config.params.sparse_vectors or {}
+            if SPARSE not in existing:
+                raise RuntimeError(
+                    f"Collection '{COLLECTION}' has no '{SPARSE}' sparse "
+                    "vector and Qdrant cannot add one in place. Delete the "
+                    "collection and re-run to recreate it."
+                )
 
         sparse_embeddings = createSparseDocumentEmbeddings(chunks)
 

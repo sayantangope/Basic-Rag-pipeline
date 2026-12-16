@@ -1,7 +1,7 @@
 from qdrant_client.models import Prefetch, Rrf, RrfQuery
 
 from qdrant_connection import client
-from createSparseEmbeddings import createSparseQueryEmbedding
+from createEmbeddings import createSparseQueryEmbedding
 
 COLLECTION = "people"
 DENSE = "dense"

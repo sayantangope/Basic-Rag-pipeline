@@ -28,13 +28,5 @@ fastembed_cache/
 qdrant_storage/
 *.log
 
-# Scratch scripts
-src/wikipedia.py
-amazon_search.py
-search.py
-/index.py
-
-# Manual BM25/RRF (replaced by Qdrant hybrid search)
-src/retrieveBM25.py
-src/rrf.py
-src/tokenizer.py
+# Local-only scratch/legacy files
+untracked/
