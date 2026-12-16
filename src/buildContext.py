@@ -7,7 +7,7 @@ def buildContext(chunks):
                 f"--- Chunk {i} ---\n"
                 f"Source: {chunk['source']}\n"
                 f"Paragraph: {chunk['paragraph_index']}\n"
-                f"RRF score: {chunk['rrf_score']:.4f}\n\n"
+                f"Rerank score: {chunk['rerank_score']:.4f}\n\n"
                 f"{chunk['text']}\n\n"
             )
 

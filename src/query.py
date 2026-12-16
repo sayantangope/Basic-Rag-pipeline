@@ -25,6 +25,8 @@ for rank, chunk in enumerate(relevant_chunks, start=1):
     print(f"\nRank: {rank}")
     print(f"Source: {chunk['source']}")
     print(f"Paragraph: {chunk['paragraph_index']}")
+    print(f"Rerank Score: {chunk['rerank_score']:.4f}")
+    print(f"RRF rank was: {chunk['rrf_rank']}")
     print(f"RRF Score: {chunk['rrf_score']:.8f}")
     print(f"Text: {chunk['text'][:150]}")
     print("-" * 60)
